@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Handyman Membership VOC Report</title>
+<style>
+  :root{
+    --bg:#080b10; --bg2:#0b1018; --panel:#0f1620; --panel2:#121b27;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --ink:#eaf0f7; --muted:#93a1b5; --faint:#5d6b80;
+    --accent:#34e2e4; --accent2:#7c8bff;
+    --pain:#ff6f61; --desire:#46e0a0; --obj:#b794f6; --gold:#f7c948;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); line-height:1.5; letter-spacing:.1px;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(52,226,228,.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, rgba(124,139,255,.10), transparent 55%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:34px 26px 90px}
+  .mono{font-family:var(--mono)}
+  .kicker{font-family:var(--mono); font-size:11px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--faint)}
+
+  /* ---- Top bar ---- */
+  .topbar{display:flex; align-items:flex-end; justify-content:space-between;
+    gap:20px; padding-bottom:22px; border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .brand .dot{display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 12px var(--accent); margin-right:9px;
+    vertical-align:middle; animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .brand .label{font-family:var(--mono); font-size:12px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--muted)}
+  h1{margin:.32em 0 0; font-size:42px; line-height:1.05; font-weight:680;
+    letter-spacing:-.5px}
+  h1 .accent{background:linear-gradient(95deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .runline{font-family:var(--mono); font-size:11.5px; color:var(--faint); text-align:right}
+  .hint{margin-top:14px; font-family:var(--mono); font-size:11.5px; color:var(--faint)}
+  .hint b{color:var(--accent); font-weight:500}
+
+  /* ---- Stat strip ---- */
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:14px; margin:24px 0 12px}
+  .stat{background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px;
+    position:relative; overflow:hidden}
+  .stat::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent)}
+  .stat .num{font-family:var(--mono); font-size:34px; font-weight:600; letter-spacing:-1px}
+  .stat .cap{font-family:var(--mono); font-size:10.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--muted); margin-top:4px}
+
+  /* ---- Section scaffolding ---- */
+  section{margin-top:46px}
+  .shead{display:flex; align-items:baseline; gap:14px; margin-bottom:18px}
+  .shead .idx{font-family:var(--mono); font-size:12px; color:var(--faint)}
+  .shead h2{margin:0; font-size:22px; font-weight:640; letter-spacing:-.2px}
+  .shead .sub{color:var(--muted); font-size:13.5px; margin-left:auto;
+    font-family:var(--mono)}
+  .rule{flex:1; height:1px; background:var(--line)}
+
+  .grid{display:grid; gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px;
+    position:relative}
+  .card .top{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .rank{font-family:var(--mono); font-size:12px; font-weight:600; color:var(--bg);
+    background:var(--pain); width:26px; height:26px; border-radius:7px;
+    display:grid; place-items:center; flex:none}
+  .ctitle{font-weight:620; font-size:15.5px}
+
+  /* clickable quote — opens the exact comment on Reddit */
+  a.quote{display:block; text-decoration:none; color:var(--ink);
+    border-left:2px solid var(--line2); padding:5px 8px 5px 14px; margin:10px 0;
+    border-radius:0 8px 8px 0; transition:border-color .15s,color .15s,background .15s}
+  a.quote .qt{font-size:15px; font-style:italic}
+  a.quote .qt::before{content:"\201C"} a.quote .qt::after{content:"\201D"}
+  a.quote .ext{display:block; margin-top:7px; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.04em; color:var(--faint); transition:color .15s}
+  a.quote .ext::before{content:"\2197  "}
+  a.quote:hover{border-left-color:var(--accent); color:#fff; background:rgba(52,226,228,.06)}
+  a.quote:hover .ext{color:var(--accent)}
+  .meta{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px}
+  .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+    color:var(--muted); background:rgba(255,255,255,.04);
+    border:1px solid var(--line); border-radius:999px; padding:3px 9px}
+  .tag.sub{color:var(--accent); border-color:rgba(52,226,228,.3)}
+
+  /* intensity meter */
+  .meter{height:5px; border-radius:3px; background:rgba(255,255,255,.06); margin-top:12px; overflow:hidden}
+  .meter > i{display:block; height:100%; width:calc(var(--v,60)*1%);
+    border-radius:3px; background:linear-gradient(90deg,var(--pain),#ffb199)}
+  .desire .meter > i{background:linear-gradient(90deg,var(--desire),#9cf6cf)}
+  .desire a.quote{border-left-color:rgba(70,224,160,.4)}
+  .desire a.quote:hover{border-left-color:var(--desire); background:rgba(70,224,160,.06)}
+  .desire a.quote:hover .ext{color:var(--desire)}
+  .obj .meter > i{background:linear-gradient(90deg,var(--obj),#d6c4ff)}
+  .obj a.quote:hover{border-left-color:var(--obj); background:rgba(183,148,246,.06)}
+  .obj a.quote:hover .ext{color:var(--obj)}
+  .obj .rank{background:var(--obj)}
+  .desire .rank{background:var(--desire)}
+
+  /* ---- Swipe file ---- */
+  .swipe{background:
+      linear-gradient(180deg,rgba(247,201,72,.06),transparent),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid rgba(247,201,72,.22); border-radius:16px; padding:22px}
+  .swipe .grid{grid-template-columns:repeat(2,1fr); gap:10px}
+  a.phrase{display:flex; gap:11px; align-items:flex-start; padding:11px 13px; text-decoration:none;
+    color:var(--ink); background:rgba(255,255,255,.025); border:1px solid var(--line);
+    border-radius:10px; font-size:14px; transition:border-color .15s,background .15s,transform .12s}
+  a.phrase .mk{color:var(--gold); font-family:var(--mono); flex:none}
+  a.phrase:hover{border-color:rgba(247,201,72,.55); background:rgba(247,201,72,.09); transform:translateX(2px)}
+
+  /* ---- HERO: ad angles ---- */
+  .hero{margin-top:60px; padding:30px 26px 32px; border-radius:20px;
+    border:1px solid var(--line2); position:relative; overflow:hidden;
+    background:
+      radial-gradient(700px 320px at 15% -20%,rgba(124,139,255,.16),transparent 60%),
+      radial-gradient(700px 320px at 100% 120%,rgba(52,226,228,.14),transparent 60%),
+      linear-gradient(180deg,#0d141e,#0a0f17)}
+  .hero .badge{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono);
+    font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--bg);
+    background:linear-gradient(95deg,var(--accent),var(--accent2));
+    padding:5px 12px; border-radius:999px; font-weight:600}
+  .hero h2{font-size:30px; margin:14px 0 4px; letter-spacing:-.5px}
+  .hero p.lead{color:var(--muted); margin:0 0 22px; max-width:620px; font-size:14.5px}
+  .angles{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+  .angle{background:rgba(10,15,23,.6); border:1px solid var(--line2);
+    border-radius:14px; padding:18px; position:relative; transition:transform .15s,border-color .15s}
+  .angle:hover{transform:translateY(-3px); border-color:rgba(52,226,228,.5)}
+  .angle .n{position:absolute; top:14px; right:16px; font-family:var(--mono);
+    font-size:11px; color:var(--faint)}
+  .angle .name{font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--accent); margin-bottom:9px}
+  .angle .hook{font-size:18px; font-weight:600; line-height:1.28; letter-spacing:-.2px}
+  .angle .from{margin-top:11px; font-size:12px; color:var(--faint); font-style:italic;
+    border-top:1px dashed var(--line); padding-top:9px}
+  .angle .from a{color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--faint)}
+  .angle .from a:hover{color:var(--accent); border-color:var(--accent)}
+  .angle .from b{color:var(--muted); font-style:normal; font-family:var(--mono);
+    font-size:10px; letter-spacing:.1em; text-transform:uppercase}
+
+
+  /* ---- Ad-library layer: maturity grades + lifecycle ------------------- */
+  :root{
+    --g-green:#46e0a0;   /* greenfield / untested */
+    --g-gold:#f7c948;    /* language gap */
+    --g-cyan:#34e2e4;    /* scaled / extend a winner */
+    --g-amber:#ff9f45;   /* crowded */
+    --g-grey:#7f8ea3;    /* dead end / graveyard */
+  }
+  .grade{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono);
+    font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:600;
+    padding:3px 9px; border-radius:999px; border:1px solid currentColor;
+    background:rgba(255,255,255,.03); white-space:nowrap}
+  .grade .ct{opacity:.72; font-weight:400; letter-spacing:.04em}
+  .v-greenfield{color:var(--g-green)} .v-gap{color:var(--g-gold)}
+  .v-extend{color:var(--g-cyan)}      .v-crowded{color:var(--g-amber)}
+  .v-dead{color:var(--g-grey)}
+  .angle .grade{position:absolute; top:13px; right:14px}
+  .angle .n{position:static; display:block; margin-bottom:7px}
+
+  /* live ad copy vs. the customer's own words */
+  .gap{margin-top:11px; padding-top:10px; border-top:1px dashed var(--line)}
+  .gap .row{display:flex; gap:10px; margin:6px 0; font-size:12.5px; line-height:1.4}
+  .gap .lbl{flex:none; width:62px; padding-top:2px; font-family:var(--mono);
+    font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint)}
+  .gap .brandline{color:var(--muted); font-style:italic}
+  .gap .custline{color:var(--g-gold); font-style:italic}
+  .gap a{color:inherit; text-decoration:none; border-bottom:1px dotted currentColor}
+
+  /* coverage line under a pain/desire/objection card */
+  .cover{margin-top:11px; padding-top:9px; border-top:1px dashed var(--line);
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; color:var(--faint);
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .cover a{color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--faint)}
+  .cover a:hover{color:var(--accent); border-color:var(--accent)}
+
+  /* ---- Lifecycle lanes ---- */
+  .lanes{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .lane{background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:14px; padding:16px 16px 12px}
+  .lane > h3{margin:0 0 3px; font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase; font-weight:600}
+  .lane .lsub{font-family:var(--mono); font-size:10px; color:var(--faint); margin-bottom:12px}
+  .lane.testing > h3{color:var(--g-green)}
+  .lane.proving > h3{color:var(--g-amber)}
+  .lane.scaled  > h3{color:var(--g-cyan)}
+  .lane.grave   > h3{color:var(--g-grey)}
+  .lane .row{display:block; text-decoration:none; color:var(--ink); padding:9px 0;
+    border-top:1px solid var(--line); transition:color .15s}
+  .lane .row:hover{color:var(--accent)}
+  .lane .row .th{font-size:13.5px; font-weight:560; line-height:1.3}
+  .lane .row .mt{margin-top:4px; font-family:var(--mono); font-size:10px; color:var(--faint)}
+  .lane.grave .row .th{color:var(--muted)}
+
+  footer{margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:11px; color:var(--faint); display:flex;
+    justify-content:space-between; flex-wrap:wrap; gap:8px}
+
+  @media(max-width:820px){
+    .stats{grid-template-columns:repeat(2,1fr)} .g2,.g3,.angles,.swipe .grid,.lanes{grid-template-columns:1fr}
+    h1{font-size:32px}
+  }
+
+  /* ---- Section nav ---- */
+  .secnav{display:flex; flex-wrap:wrap; gap:8px 14px; margin:18px 0 4px; padding:12px 0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    font-family:var(--mono); font-size:11.5px}
+  .secnav a{color:var(--muted); text-decoration:none; border-bottom:1px solid transparent; letter-spacing:.04em; padding:4px 0}
+  .secnav a:hover,.secnav a:focus-visible{color:var(--accent); border-bottom-color:rgba(52,226,228,.45)}
+  .secnav .sep{color:var(--faint); opacity:.5}
+  section[id]{scroll-margin-top:16px}
+  .scroll{overflow-x:auto; max-width:100%}
+  .v-retest{color:var(--g-amber)} .v-early{color:var(--g-cyan)}
+
+  /* ---- 00 Market map ---- */
+  .mm-grid{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:14px}
+  .mm-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; min-width:0}
+  .mm-card h3{margin:0 0 8px; font-size:15px}
+  .mm-controls{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; font-size:12px; color:var(--muted)}
+  .mm-seg{display:inline-flex; flex-wrap:wrap; border:1px solid var(--line2); border-radius:8px; overflow:hidden}
+  .mm-seg button{border:0; background:transparent; padding:6px 10px; font:inherit; font-size:12px; cursor:pointer; color:var(--muted)}
+  .mm-seg button.on{background:var(--accent); color:var(--bg); font-weight:600}
+  .mm-seg button:focus-visible,.mm-controls input:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+  .mm-controls label{display:flex; gap:6px; align-items:center}
+  .mm-controls input{accent-color:var(--accent)}
+  #mm-chart text{font-family:var(--sans)}
+  .mm-take{padding-left:18px; margin:0; color:var(--muted); font-size:13.5px} .mm-take li{margin:0 0 8px} .mm-take b{color:var(--ink)}
+  .mm-table{border-collapse:collapse; width:100%; min-width:760px; font-size:12.5px; font-variant-numeric:tabular-nums}
+  .mm-table th,.mm-table td{border-bottom:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:top}
+  .mm-table th{background:var(--panel2); color:var(--muted); font-weight:600}
+  .mm-table .n{text-align:right; white-space:nowrap}
+  .mm-table tr.me td{background:rgba(52,226,228,.07)} .mm-table tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  .mm-table a{color:var(--accent)}
+  .mm-foot{font-size:12px; color:var(--faint); margin-top:8px}
+  @media(max-width:980px){ .mm-grid{grid-template-columns:minmax(0,1fr)} }
+
+  /* ---- 07 Vs. competitors ---- */
+  .lede2{color:var(--muted); max-width:860px; margin:-4px 0 18px; font-size:14px}
+  .verdict3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:18px}
+  .finding{border:1px solid var(--line); border-radius:10px; padding:16px; background:var(--panel); min-width:0}
+  .finding h3{margin:0 0 8px; font-size:15px; text-wrap:balance}
+  .finding p{margin:0; font-size:13.5px; color:var(--muted)} .finding a{color:var(--accent)}
+  .finding.wide{margin-top:18px}
+  .bstats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px}
+  .bstat{border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--panel); min-width:0}
+  .bstat.me,.bcard.me{border-color:rgba(52,226,228,.45)}
+  .bstat .bn{font-weight:600; font-size:13px}
+  .bstat .bv{font-family:var(--mono); font-size:26px; font-variant-numeric:tabular-nums; margin-top:4px}
+  .bstat .bv span{font-size:12px; color:var(--faint)}
+  .bstat .bl{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); margin-bottom:8px}
+  .bstat .bm{font-size:12px; color:var(--muted)} .bstat .bm span{color:var(--ink); font-family:var(--mono)}
+  .bstat .bs{font-size:11px; color:var(--faint); margin-top:6px}
+  table.heat{border-collapse:separate; border-spacing:2px; width:100%; min-width:560px; font-size:12.5px; font-variant-numeric:tabular-nums}
+  table.heat th{font-weight:600; color:var(--muted); text-align:left; padding:6px 8px; font-size:12px}
+  table.heat .n{text-align:center}
+  table.heat td{padding:6px 8px; border-radius:4px}
+  table.heat td.zero{color:var(--faint)}
+  table.heat td.me{box-shadow:inset 0 0 0 1px rgba(52,226,228,.35)}
+  table.heat tr.grp td{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); padding-top:12px}
+  .h3s{margin:26px 0 12px; font-size:16px}
+  .bcards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+  .bcard{border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--panel); min-width:0}
+  .bcard h3{margin:0 0 10px; font-size:14px}
+  .bcard ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .bcard li{display:grid; grid-template-columns:18px minmax(0,1fr); gap:6px; font-size:12.5px; color:var(--muted)}
+  .bcard li b{color:var(--ink); font-weight:600}
+  .bcard a,.flow .fq a{color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--line2); overflow-wrap:anywhere}
+  .bcard a:hover,.flow .fq a:hover{color:var(--accent)}
+  .pm{font-family:var(--mono); font-weight:700} .pm.p{color:var(--desire)} .pm.m{color:var(--pain)} .pm.n{color:var(--muted)}
+  .flows{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .flow{border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--panel); min-width:0}
+  .flow .fr{font-weight:600; font-size:13.5px}
+  .flow .fw{font-family:var(--mono); font-size:11px; color:var(--gold); margin:2px 0 6px}
+  .flow .fq a{font-size:12.5px}
+  .srcnote{margin-top:16px; font-family:var(--mono); font-size:11px; color:var(--faint)}
+  @media(max-width:1100px){ .bcards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media(max-width:820px){ .verdict3,.flows,.bcards{grid-template-columns:1fr} .bstats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+<style>
+  a.brandlink{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  a.brandlink b{color:inherit} a.brandlink:hover{text-decoration-thickness:2px}
+  .topline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+  .tl{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+  .tl .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .tl p{margin:0;font-size:14px;color:var(--ink)} .tl p a{color:var(--accent)}
+  .src{display:inline-block}
+  .tag.src-yelp{color:#ff8a80;border-color:rgba(255,138,128,.35)}
+  .tag.src-app{color:#9db4ff;border-color:rgba(157,180,255,.35)}
+  .tag.src-tp{color:#46e0a0;border-color:rgba(70,224,160,.35)}
+  .tag.src-local{color:var(--gold);border-color:rgba(247,201,72,.35)}
+  .timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+  .tbar{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+  .tbar .y{font-family:var(--mono);font-size:11px;color:var(--faint)} .tbar .v{font-family:var(--mono);font-size:22px}
+  .tbar .s{font-size:11.5px;color:var(--muted)} .tbar.alert{border-color:rgba(255,111,97,.55)} .tbar.alert .v{color:var(--pain)}
+  .adbox{border:1px solid var(--line2);border-radius:12px;padding:16px 18px;background:var(--panel);margin-bottom:14px}
+  .adbox .copy{font-size:16px;font-style:italic;margin:6px 0} .adbox .copy a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--faint)}
+  .adbox ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px} .adbox li{margin-bottom:5px} .adbox b{color:var(--ink)}
+  .rivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  .rival{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel);font-size:13px;color:var(--muted)}
+  .rival h4{margin:0 0 6px;font-size:13.5px;color:var(--ink)} .rival a{color:var(--accent)}
+  .method{margin-top:40px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel);font-size:12.5px;color:var(--muted)}
+  .method h3{margin:0 0 8px;font-size:14px;color:var(--ink)} .method ul{margin:0;padding-left:18px} .method li{margin-bottom:5px} .method a{color:var(--accent)}
+  @media(max-width:820px){.topline,.rivals{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="label"><span class="dot"></span>Voice-of-Customer &middot; Ad-Library Recon</span>
+      <h1>Handyman Membership <span class="accent">VOC Report</span></h1>
+      <div class="hint"><b>Every quote is clickable.</b> Reddit quotes open the exact comment; review quotes open the review page ↗</div>
+    </div>
+    <div class="runline">
+      Prepared by <a class="brandlink" href="https://foundrysolutions.ai/" target="_blank" rel="noopener noreferrer"><b>Foundry Solutions</b></a><br>
+      Reddit · App Store · Google Play · Trustpilot · Yelp · BPN · Checkbook<br>
+      Meta Ad Library (US)<br>
+      Oct 23, 2026
+    </div>
+  </header>
+  <div class="stats">
+    <div class="stat"><div class="num">72</div><div class="cap">Reddit threads</div></div><div class="stat"><div class="num">1,401</div><div class="cap">Reddit posts &amp; comments</div></div><div class="stat"><div class="num">8,649</div><div class="cap">App reviews pulled</div></div><div class="stat"><div class="num">536</div><div class="cap">Trustpilot, Yelp &amp; local reviews</div></div><div class="stat"><div class="num">1,243</div><div class="cap">Units coded, 4 brands</div></div><div class="stat"><div class="num">330</div><div class="cap">Meta ads scanned</div></div>
+  </div>
+  <div class="topline">
+    <div class="tl"><div class="k">What members buy</div><p>One handyman who learns the house, and a stalled to-do list finally getting done. Per 100 coded units, membership customers cite “one person who knows my house” 17.2 times and “finally clear the backlog” 21.3 times. TaskRabbit, Thumbtack and Angi customers score 1.8 or lower on both.</p></div><div class="tl"><div class="k">What breaks</div><p>That same relationship. Members who leave complain about handyman churn, waits of weeks, estimate blowouts, scope changes after signup, and fixed-length visits.</p></div><div class="tl"><div class="k">What the ads say</div><p>Little of what buyers say. The ad copy we scanned rarely names the problems they actually describe: no-shows, small jobs nobody takes, surprise fees, and having to vet strangers.</p></div><div class="tl"><div class="k">The objection to beat</div><p>The membership itself. The most-upvoted homeowner replies call a handyman subscription “a warranty with extra steps” and ask why they'd pay monthly for something they need every few months. Lead with the person and the list, and de-risk the commitment.</p></div>
+  </div>
+  <nav class="secnav" aria-label="Sections">
+    <a href="#market-map">Market map</a><span class="sep">·</span>
+    <a href="#pain-points">Pain points</a><span class="sep">·</span>
+    <a href="#desires">Desires</a><span class="sep">·</span>
+    <a href="#objections">Objections</a><span class="sep">·</span>
+    <a href="#swipe-file">Swipe file</a><span class="sep">·</span>
+    <a href="#angles">Ad angles</a><span class="sep">·</span>
+    <a href="#live-ads">Category ads</a><span class="sep">·</span>
+    <a href="#competitors">Vs. marketplaces</a><span class="sep">·</span>
+    <a href="#method">Method</a>
+  </nav>
+
+
+  <section id="market-map">
+    <div class="shead"><span class="idx">00</span><h2>Market Map: Price vs. Capability</h2>
+      <span class="rule"></span><span class="sub">// 9 providers · prices as of Oct 23, 2026</span></div>
+    <div class="mm-grid">
+      <div class="mm-card">
+        <div class="mm-controls">
+          <span>Y-axis:</span><div class="mm-seg" id="mm-y"><button data-k="capability" class="on">Capability</button><button data-k="perceived">Perceived value</button></div>
+          <span>X-axis:</span><div class="mm-seg" id="mm-x"><button data-k="intro_mo" class="on">$ / labor hour</button><button data-k="renew_mo">Upfront to start</button></div>
+          <label><input type="checkbox" id="mm-reddit" checked> Blend VOC sentiment</label>
+        </div>
+        <svg id="mm-chart" viewBox="0 0 780 540" width="100%" role="img" aria-label="Price versus capability matrix"></svg>
+        <div class="mm-foot">Prices read from each provider's own pricing page or cost guide on Oct 23, 2026 (US). Marketplace figures are their published averages; membership figures are plan math. Quadrant lines = median of plotted providers. VOC blend (Honey Homes, TaskRabbit, Thumbtack, Angi only): 90% capability + 10% coded VOC sentiment.</div>
+      </div>
+      <div class="mm-card"><h3>How the category splits</h3>
+        <ul class="mm-take"><li><b>Memberships score higher on capability and mostly cost more per hour.</b> They publish more of the features buyers ask for. Effective rates run from about $85 to $175 per labor hour, against $50–150 for the marketplaces.</li><li><b>Commitment varies more than price.</b> Getting started costs anywhere from $25 to $595 depending on the provider.</li><li><b>The marketplaces are mostly cheaper per hour and rated worse.</b> TaskRabbit ($50/hr) and Thumbtack ($67.50/hr) undercut on price, but coded VOC sentiment for the three marketplaces is 21 to 75, against 87 for the one membership coded. The real buyer question is trust per dollar, not dollars per hour.</li><li><b>Capability is a promise, not delivery.</b> Toggle the VOC blend to see customer sentiment shift the scores.</li></ul>
+      </div>
+    </div>
+    <div class="mm-card" style="margin-top:14px"><h3>Data table</h3>
+      <div class="scroll"><table class="mm-table" id="mm-table"></table></div>
+      <div class="mm-foot">Capability = 7 published features, weighted: same dedicated person 20, W-2 employees 15, background-checked 10, preventive plan included 15, app with task list 10, written guarantee 15, coordinates licensed specialists 15 (yes = full, unknown = half, no = 0). It scores the promise, not delivery: sections 01–07 cover delivery. Perceived value = mean star rating ÷ 5 × 100 across App Store, Google Play and Trustpilot where a source has 20+ ratings (Honey Homes has no Play or Trustpilot volume, so Google and Yelp stand in). PreFix (TX), House Ninja (NV), Las Vegas Handyman 702 and Runix Home Services publish no comparable hourly pricing and are not plotted.</div>
+    </div>
+<script type="application/json" id="mm-data">
+{"client": null, "providers": [{"name": "Honey Homes", "url": "https://www.honeyhomes.com/pricing", "entry_tier": "Starter 3 visits $595 (new members) → Plus 30 visits $4,750/yr; 1h45m visits", "intro_mo": 113.33, "renew_mo": 595, "capability": 100.0, "perceived": 93.8, "reddit_score": 87.0, "note": "$/hr = $595 ÷ 5.25h (Starter-3); falls to $90/hr on Plus, $105–131/hr in SF. Perceived = App Store 4.86 (481), Google 4.91 (679), Yelp 4.3 (53). VOC 87 is all-time; 1 of 7 Yelp reviews since Jul 2026 is positive."}, {"name": "Casa", "url": "https://getcasa.com", "entry_tier": "$199/mo, 1.5 handyman hrs included (roll over); extra work $50/hr", "intro_mo": 132.67, "renew_mo": 199, "capability": 67.5, "perceived": 92.0, "reddit_score": null, "note": "Month-to-month. Handymen hired as contractors ($35/hr job post). Bay Area, LA, Austin (Sept 2026). Perceived = App Store 4.60 (25) only; almost no public VOC yet."}, {"name": "JonnyDo", "url": "https://www.jonnydo.com/membership", "entry_tier": "Basic $25/mo (12-mo); member labor $75–85/hr; first 3.5 hrs free", "intro_mo": 85.0, "renew_mo": 25, "capability": 82.5, "perceived": null, "reddit_score": null, "note": "East Bay only, SF waitlist. No app-store or review-site ratings found."}, {"name": "TaskRabbit", "url": "https://www.taskrabbit.com/services/handyman", "entry_tier": "Pay per task; avg $50/hr before client fees", "intro_mo": 50.0, "renew_mo": 0, "capability": 27.5, "perceived": 73.1, "reddit_score": 20.8, "note": "Client service and Trust & Support fees not published on TaskRabbit's own pages (third parties cite ~15% + 7.5%)."}, {"name": "Thumbtack", "url": "https://www.thumbtack.com/p/handyman-prices", "entry_tier": "Free to post; handyman avg $60–75/hr", "intro_mo": 67.5, "renew_mo": 0, "capability": 37.5, "perceived": 79.1, "reddit_score": 74.7, "note": "Midpoint of Thumbtack's own national average. Guarantee up to $2,500. Background checks cover the business owner, not every worker."}, {"name": "Angi", "url": "https://www.angi.com/articles/what-are-common-handyman-prices.htm", "entry_tier": "Free to search; handyman $50–150/hr", "intro_mo": 100.0, "renew_mo": 0, "capability": 37.5, "perceived": 71.7, "reddit_score": 31.1, "note": "Midpoint of Angi's own cost guide. Angi Key price not published on Angi pages."}, {"name": "Mr. Handyman", "url": "https://www.mrhandyman.com/south-charlotte-fort-mill-rock-hill/membership-program-nc/", "entry_tier": "Franchise memberships $49–139/mo (one NC franchise)", "intro_mo": 174.88, "renew_mo": 49, "capability": 70.0, "perceived": 48.0, "reddit_score": null, "note": "$/hr from one franchise's Gold tier ($1,399 ÷ 8h); bundles priority scheduling and discounts. Perceived = Trustpilot 2.4 (47) only."}, {"name": "Handy", "url": "https://www.handy.com/services/handyman", "entry_tier": "App-only; web booking shut off, quotes routed to Angi", "intro_mo": null, "renew_mo": 0, "capability": 42.5, "perceived": 73.1, "reddit_score": null, "note": "No published handyman rate, so not plotted."}, {"name": "Frontdoor / AHS", "url": "https://ahs.com/plans", "entry_tier": "Home warranty from $29.99/mo + per-claim service fee", "intro_mo": null, "renew_mo": 29.99, "capability": 45.0, "perceived": 83.3, "reddit_score": null, "note": "Covers system/appliance repair claims, not handyman to-dos; no labor-hour price, so not plotted on $/hr."}]}
+</script>
+<script>
+(function(){
+ const D=JSON.parse(document.getElementById('mm-data').textContent), P=D.providers;
+ const $=s=>document.querySelector(s), fm=v=>v==null?'—':v>=100?'$'+Math.round(v).toLocaleString():'$'+v.toFixed(0);
+ let xK='intro_mo', yK='capability';
+ const hasR=P.some(p=>p.reddit_score!=null); if(!hasR) $('#mm-reddit').closest('label').hidden=true;
+ const med=a=>{a=a.filter(v=>v!=null).sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+ const blend=(p,k)=>p.reddit_score==null?null:k==='capability'?0.9*p.capability+0.1*p.reddit_score:(3*p.perceived+p.reddit_score)/4;
+ function draw(){
+  const W=780,H=540,m={l:58,r:20,t:20,b:52},iw=W-m.l-m.r,ih=H-m.t-m.b, red=hasR&&$('#mm-reddit').checked;
+  const pts=P.filter(p=>p[xK]!=null&&p[yK]!=null).map(p=>({...p,y0:p[yK],y:(red&&blend(p,yK)!=null)?blend(p,yK):p[yK]}));
+  const xs=pts.map(p=>p[xK]), ys=pts.flatMap(p=>[p.y,p.y0]);
+  const xmax=Math.ceil(Math.max(...xs)*1.1+1), ymin=Math.max(0,Math.floor((Math.min(...ys)-5)/10)*10), ymax=100;
+  const X=v=>m.l+v/xmax*iw, Y=v=>m.t+(1-(v-ymin)/(ymax-ymin))*ih, mx=med(pts.map(p=>p[xK])), my=med(pts.map(p=>p.y0));
+  let s=`<rect x="${m.l}" y="${m.t}" width="${X(mx)-m.l}" height="${Y(my)-m.t}" fill="rgba(70,224,160,.07)"/><rect x="${X(mx)}" y="${m.t}" width="${m.l+iw-X(mx)}" height="${Y(my)-m.t}" fill="rgba(124,139,255,.07)"/><rect x="${X(mx)}" y="${Y(my)}" width="${m.l+iw-X(mx)}" height="${m.t+ih-Y(my)}" fill="rgba(255,111,97,.06)"/>`;
+  const step=xmax>3000?1000:xmax>1200?500:xmax>300?100:xmax>120?20:xmax>40?10:xmax>12?2:1; for(let v=0;v<=xmax;v+=step) s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${m.t+ih}" stroke="rgba(255,255,255,.07)"/><text x="${X(v)}" y="${m.t+ih+18}" font-size="11" fill="#93a1b5" text-anchor="middle">$${v}</text>`;
+  for(let v=ymin;v<=ymax;v+=10) s+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${m.l-8}" y="${Y(v)+4}" font-size="11" fill="#93a1b5" text-anchor="end">${v}</text>`;
+  s+=`<line x1="${X(mx)}" x2="${X(mx)}" y1="${m.t}" y2="${m.t+ih}" stroke="#5d6b80" stroke-dasharray="5 4"/><line x1="${m.l}" x2="${m.l+iw}" y1="${Y(my)}" y2="${Y(my)}" stroke="#5d6b80" stroke-dasharray="5 4"/>`;
+  const q=(x,y,a,t)=>`<text x="${x}" y="${y}" font-size="11.5" font-weight="700" fill="#93a1b5" text-anchor="${a}" letter-spacing=".08em">${t}</text>`;
+  s+=q(m.l+8,m.t+16,'start','VALUE LEADERS')+q(m.l+iw-8,m.t+16,'end','PREMIUM')+q(m.l+8,m.t+ih-10,'start','BUDGET')+q(m.l+iw-8,m.t+ih-10,'end','POOR VALUE');
+  s+=`<text x="${m.l+iw/2}" y="${H-12}" font-size="12" font-weight="600" fill="#eaf0f7" text-anchor="middle">${xK==='intro_mo'?'Effective $ per handyman labor hour':'Upfront $ to get started'} →</text><text transform="translate(16 ${m.t+ih/2}) rotate(-90)" font-size="12" font-weight="600" fill="#eaf0f7" text-anchor="middle">${yK==='capability'?'Capability (0–100)':'Perceived value (0–100)'} →</text>`;
+  if(red) pts.filter(p=>p.reddit_score!=null&&Math.abs(Y(p.y)-Y(p.y0))>12).forEach(p=>{s+=`<circle cx="${X(p[xK])}" cy="${Y(p.y0)}" r="5" fill="none" stroke="#5d6b80" stroke-dasharray="2 2"/><line x1="${X(p[xK])}" y1="${Y(p.y0)}" x2="${X(p[xK])}" y2="${Y(p.y)}" stroke="#ff6f61" stroke-dasharray="3 3" opacity=".8"/>`});
+  const placed=[]; let lab='';
+  pts.sort((a,b)=>(b.name===D.client)-(a.name===D.client)).forEach(p=>{const cx=X(p[xK]),cy=Y(p.y),me=p.name===D.client,tw=p.name.length*(me?7.4:6.6);
+   const c=[[11,-5,'start'],[11,15,'start'],[-11,-5,'end'],[-11,15,'end'],[0,-24,'middle'],[0,26,'middle']]; let best=null;
+   for(const [dx,dy,a] of c){const lx=cx+dx,ly=cy+dy,x0=a==='start'?lx:a==='end'?lx-tw:lx-tw/2,b=[x0,ly-12,x0+tw,ly+14];
+    if(b[0]<m.l||b[2]>m.l+iw||b[1]<m.t+20||b[3]>m.t+ih)continue; const hit=placed.some(o=>!(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3])); if(!hit){best=[lx,ly,a,b];break} best=best||[lx,ly,a,b]}
+   if(!best) best=[cx+11,cy-5,'start',[cx,cy,cx,cy]]; placed.push(best[3]);
+   const col=me?'#34e2e4':'#eaf0f7', h='paint-order="stroke" stroke="#0f1620" stroke-width="3.5" stroke-linejoin="round"';
+   s+=`<circle cx="${cx}" cy="${cy}" r="${me?8:6}" fill="${me?'#34e2e4':'#93a1b5'}" stroke="${red&&p.reddit_score!=null?'#ff6f61':'#0f1620'}" stroke-width="2"/>`;
+   lab+=`<text x="${best[0]}" y="${best[1]}" font-size="${me?12.5:11.5}" font-weight="${me?800:600}" fill="${col}" text-anchor="${best[2]}" ${h}>${p.name}</text><text x="${best[0]}" y="${best[1]+13}" font-size="10.5" fill="#93a1b5" text-anchor="${best[2]}" ${h}>${fm(p[xK])} · ${p.y.toFixed(1)}</text>`});
+  $('#mm-chart').innerHTML=s+lab;
+ }
+ const seg=(sel,fn)=>document.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.k);draw()});
+ seg('#mm-x',k=>xK=k); seg('#mm-y',k=>yK=k); $('#mm-reddit').onchange=draw; draw();
+ const r=P.slice().sort((a,b)=>b.capability-a.capability).map(p=>`<tr class="${p.name===D.client?'me':''}"><td><b>${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.name}</a>`:p.name}</b><div class="mm-foot" style="margin:0">${p.entry_tier||''}</div></td><td class="n">${fm(p.intro_mo)}</td><td class="n">${fm(p.renew_mo)}</td><td class="n">${p.capability?.toFixed(1)??'—'}</td><td class="n">${p.perceived?.toFixed(1)??'—'}</td><td class="n">${p.reddit_score??'<span style="color:#5d6b80">not coded</span>'}</td><td>${p.note||''}</td></tr>`).join('');
+ $('#mm-table').innerHTML=`<tr><th>Provider</th><th class="n">$ / labor hr</th><th class="n">Upfront to start</th><th class="n">Capability</th><th class="n">Perceived value</th><th class="n">VOC sentiment</th><th>Notes</th></tr>`+r;
+})();
+</script>
+  </section>
+
+
+  <section id="pain-points">
+    <div class="shead"><span class="idx">01</span><h2>Pain Points, Ranked</h2>
+      <span class="rule"></span><span class="sub">// what hurts, most-cited first</span></div>
+    <p class="lede2">Ranked across 36 category threads, membership customers' reviews and the three marketplaces' customers. The first six are why people go looking for a handyman membership. The last three are what members say goes wrong after they join.</p>
+        <div class="grid g2">
+<div class="card"><div class="top"><span class="rank">1</span><span class="ctitle">Can&#x27;t find anyone I can trust</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/comment/o88evio/"><span class="qt">The trustworthy handyman is a tough one now. Even word of mouth from neighbors can be a fail.</span><span class="ext">view on Reddit · r/HomeImprovement</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/bayarea/comments/1pc160k/comment/nruzjz3/"><span class="qt">Anybody who is really good generally has more work than they can handle and isn&#x27;t trying too hard to find more. Anybody who is readily available is very possibly not very good.</span><span class="ext">view on Reddit · r/bayarea · 13▲</span></a><div class="meta"><span class="tag sub">r/HomeImprovement</span><span class="tag">Category · 56 units / 17 threads</span></div>
+        <div class="meter"><i style="--v:95"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">2</span><span class="ctitle">Feeling ripped off: surprise fees and gouging</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/sanfrancisco/comments/1i7vp0g/comment/m8ombzl/"><span class="qt">People walk into my place in SF and immediately quote 2k for simple jobs, you can see the greed in their eyes and that they think I’m a helpless rube.</span><span class="ext">view on Reddit · r/sanfrancisco</span></a><a class="quote" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id374165361?see-all=reviews#review-14588210967"><span class="qt">Task Rabbit charges over 30% extra in fees called Trust and Support Fee. Crazy markup.</span><span class="ext">view in the App Store · TaskRabbit · App Store</span></a><div class="meta"><span class="tag sub">r/sanfrancisco</span><span class="tag">Category · 49 units</span><span class="tag">TaskRabbit 21.3 / 100</span></div>
+        <div class="meter"><i style="--v:87"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">3</span><span class="ctitle">The to-do list owns my weekends</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsjuqz4/"><span class="qt">I have a to-do list the length of my arm and negative time to do it. It’s all things I can easily do, but time is so limited!</span><span class="ext">view on Reddit · r/homeowners</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/Rich/comments/1r595yx/anyone_else_spend_their_weekends_managing_their/"><span class="qt">&quot;I bought this house so I could enjoy my life, and now maintaining it is sucking up all my free time.&quot;</span><span class="ext">view on Reddit · r/Rich · 116▲</span></a><div class="meta"><span class="tag sub">r/homeowners</span><span class="tag">Category · 40 units / 16 threads</span></div>
+        <div class="meter"><i style="--v:79"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">4</span><span class="ctitle">No-shows and last-minute cancellations</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6a96fe399f094b258565c138"><span class="qt">At the last minute, Angi cancelled because “no professional accepted the booking.” … It is a speculative job posting disguised as a confirmed appointment, with all the risk and inconvenience pushed onto the customer.</span><span class="ext">view on Trustpilot · Angi · Trustpilot</span></a><a class="quote" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id374165361?see-all=reviews#review-14585389604"><span class="qt">clients are penalized a one-hour minimum fee for canceling within 24 hours…there are zero repercussions when a Tasker cancels at the last minute.</span><span class="ext">view in the App Store · TaskRabbit · App Store</span></a><div class="meta"><span class="tag src-tp">Angi · Trustpilot</span><span class="tag">Angi 23.1 / 100</span><span class="tag">TaskRabbit 20.7 / 100</span></div>
+        <div class="meter"><i style="--v:72"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">5</span><span class="ctitle">Small jobs: nobody serious will take them</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/comment/o884jf8/"><span class="qt">For a $150 job, I’m guessing that’s a few things from Home Depot . No one serious is going to take a small job like that.</span><span class="ext">view on Reddit · r/HomeImprovement · 94▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r26"><span class="qt">It&#x27;s easy to hire a company to replace your roof but impossible to find someone to take on a small job repairing things around our house.</span><span class="ext">view on Yelp · Membership member · Yelp</span></a><div class="meta"><span class="tag sub">r/HomeImprovement · 94▲</span><span class="tag">Category · 11 units / 7 threads</span></div>
+        <div class="meter"><i style="--v:55"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">6</span><span class="ctitle">Half-done or botched work</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/how_do_i_find_a_reliable_handyman_without_getting/"><span class="qt">First guy quoted me $150, showed up, did maybe 40% of the job and said he needed more materials. Asked for another $80. Never came back.</span><span class="ext">view on Reddit · r/HomeImprovement · 214▲</span></a><div class="meta"><span class="tag sub">r/HomeImprovement · 214▲</span><span class="tag">Category · 19 units</span><span class="tag">TaskRabbit 10.5 / 100</span></div>
+        <div class="meter"><i style="--v:50"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">7</span><span class="ctitle">Memberships: a different handyman every few visits</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/AskSF/comments/1azfauu/comment/ls8ka1x/"><span class="qt">I’ve had more new handymen assigned to me than tasks completed.</span><span class="ext">view on Reddit · r/AskSF</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r03"><span class="qt">in 8 months we&#x27;re on our 3rd handyman</span><span class="ext">view on Yelp · Yelp · Oct 2026</span></a><div class="meta"><span class="tag sub">r/AskSF</span><span class="tag">Membership 5.7 / 100 vs ≤0.7 for marketplaces</span></div>
+        <div class="meter"><i style="--v:60"></i></div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Memberships score worse here than every marketplace, and it hits the exact thing members pay for.</p>
+        </div>
+<div class="card"><div class="top"><span class="rank">8</span><span class="ctitle">Memberships: packing jobs into fixed-length visits</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r06"><span class="qt">This means you have to have tasks that neatly fit into 1 hour and 45 minute intervals, or you&#x27;re wasting money.</span><span class="ext">view on Yelp · Yelp · Aug 2026</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r01"><span class="qt">To do one job, they quoted between 3.5-6.5 hours after the walkthrough where they took photos. It took 6 visits (one double) for a total of 12.25 hours.</span><span class="ext">view on Yelp · Yelp · Oct 2026</span></a><div class="meta"><span class="tag src-yelp">Yelp · Aug 2026</span><span class="tag">Membership 4.9 / 100</span></div>
+        <div class="meter"><i style="--v:55"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">9</span><span class="ctitle">Memberships: waits, scope changes, slow refunds</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r08"><span class="qt">With limited staffing in the Bay Area, expect weeks and even a month between available appointments on the app.</span><span class="ext">view on Yelp · Yelp · Jun 2026</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r04"><span class="qt">this would be an additional $3820 on top of the package that cost $4750</span><span class="ext">view on Yelp · Yelp · Sep 2026</span></a><div class="meta"><span class="tag src-yelp">Yelp · Jun 2026</span><span class="tag">Membership P4 2.5 · P12 3.3 · P8 0.8 / 100</span></div>
+        <div class="meter"><i style="--v:45"></i></div>
+        
+        </div>
+    </div>
+  </section>
+
+  <section id="desires">
+    <div class="shead"><span class="idx">02</span><h2>What They Actually Want</h2>
+      <span class="rule"></span><span class="sub">// desire, in their words</span></div>
+    <p class="lede2">What buyers ask for, and what members say they got. The first four are where memberships are distinct (see the heatmap in section 07).</p>
+    
+    <div class="grid g2 desire">
+<div class="card"><div class="top"><span class="rank">1</span><span class="ctitle">One person who already knows my house</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r12"><span class="qt">We&#x27;ve had the same guy (Jaime) so he already knows our house and just gets to work no having to re-explain everything or chase anyone down.</span><span class="ext">view on Yelp · Membership member · Yelp</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/159qmdb/comment/jtkcx8b/"><span class="qt">Find one reliable guy and keep using him for the rest of his/my life.</span><span class="ext">view on Reddit · r/homeowners</span></a><div class="meta"><span class="tag src-yelp">Membership member · Yelp</span><span class="tag">Membership 17.2 / 100 · marketplaces ≤1.8</span></div>
+        <div class="meter"><i style="--v:80"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">2</span><span class="ctitle">Finally clear the backlog</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsju5ne/"><span class="qt">If I could find a reasonably priced good handyman, I would have them take care of a list of small stuff like this as it builds up on my to do list if it would save me a day of work.</span><span class="ext">view on Reddit · r/homeowners · 120▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r23"><span class="qt">I absolutely am blown-away with how quickly tasks that have been on my list for FOREVER have been checked off</span><span class="ext">view on Yelp · Membership member · Yelp</span></a><div class="meta"><span class="tag sub">r/homeowners · 120▲</span><span class="tag">Membership 21.3 / 100 · marketplaces ≤0.3</span></div>
+        <div class="meter"><i style="--v:78"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">3</span><span class="ctitle">Maintenance that happens without me remembering</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/handyman/comments/1m3jq73/finding_a_handyman_who_gets_things_done_with/"><span class="qt">I would love to find someone who just sees something that needs to get done and does it and then bills me.</span><span class="ext">view on Reddit · r/handyman · 22▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.berkeleyparentsnetwork.org/recommend/org/honey-homes#r1"><span class="qt">so that my dryer vents get cleaned, my air filters changed, my gutters cleared, etc, etc. They track it all!</span><span class="ext">view on Berkeley Parents Network · Membership member · Berkeley Parents Network</span></a><div class="meta"><span class="tag sub">r/handyman · 22▲</span><span class="tag">Category · 39 units / 10 threads</span></div>
+        <div class="meter"><i style="--v:69"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">4</span><span class="ctitle">Someone who finds the someone</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/fatFIRE/comments/1hd7j1s/comment/m1xjhcc/"><span class="qt">I don&#x27;t need to find someone fix my door though--I need someone who will FIND the someone to fix my door!</span><span class="ext">view on Reddit · r/fatFIRE</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.berkeleyparentsnetwork.org/recommend/org/honey-homes#r3"><span class="qt">if our handyman can&#x27;t do a job, they help find someone who can.</span><span class="ext">view on Berkeley Parents Network · Membership member · Berkeley Parents Network</span></a><div class="meta"><span class="tag sub">r/fatFIRE</span><span class="tag">Membership 10.7 / 100 · marketplaces ≤4.1</span></div>
+        <div class="meter"><i style="--v:50"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">5</span><span class="ctitle">Someone I&#x27;m comfortable having in my home</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/Rich/comments/1r595yx/comment/o5jzwgp/"><span class="qt">We maintain pretty much everything ourselves because it&#x27;s manageable and I don&#x27;t trust randos in my house.</span><span class="ext">view on Reddit · r/Rich · 11▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r27"><span class="qt">This is the most safe I&#x27;ve felt letting a stranger into my home.</span><span class="ext">view on Yelp · Membership member · Yelp</span></a><div class="meta"><span class="tag sub">r/Rich · 11▲</span><span class="tag">Category · 13 units</span><span class="tag">Membership 7.4 / 100</span></div>
+        <div class="meter"><i style="--v:45"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">6</span><span class="ctitle">Shows up when they said they would</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.berkeleyparentsnetwork.org/recommend/org/honey-homes#r3"><span class="qt">They won&#x27;t ghost you. If something goes wrong, they&#x27;ll go out of their way to fix it.</span><span class="ext">view on Berkeley Parents Network · Membership member · Berkeley Parents Network</span></a><div class="meta"><span class="tag src-local">Membership member · Berkeley Parents Network</span><span class="tag">Membership 10.7 · Thumbtack 11.2 / 100</span></div>
+        <div class="meter"><i style="--v:45"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">7</span><span class="ctitle">An honest price for the job</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/159qmdb/comment/mm9uysp/"><span class="qt">I just need an honest handyman who is willing to do a relatively simple job for a fair price. Guess that isn&#x27;t possible anymore.</span><span class="ext">view on Reddit · r/homeowners</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.checkbook.org/ca/lafayette/handyman-services/honey-homes/kcw37#r3"><span class="qt">It&#x27;s a flat monthly subscription, so there are no surprises.</span><span class="ext">view on Consumers' Checkbook · Membership member · Consumers&#x27; Checkbook</span></a><div class="meta"><span class="tag sub">r/homeowners</span><span class="tag">Category · 11 units</span><span class="tag">Thumbtack 11.9 / 100</span></div>
+        <div class="meter"><i style="--v:40"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">8</span><span class="ctitle">Done right the first time</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsjvae2/"><span class="qt">I want it done right the first time</span><span class="ext">view on Reddit · r/homeowners</span></a><div class="meta"><span class="tag sub">r/homeowners</span><span class="tag">Membership 27.0 · Thumbtack 27.8 / 100</span></div>
+        <div class="meter"><i style="--v:40"></i></div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">This is the most common praise for every brand. It's table stakes, not a differentiator.</p>
+        </div>
+    </div>
+  </section>
+
+  <section id="objections">
+    <div class="shead"><span class="idx">03</span><h2>Objections &amp; What's Burned Them</h2>
+      <span class="rule"></span><span class="sub">// why they don't buy (or don't renew)</span></div>
+    <p class="lede2">Why people don't join, or don't renew. Most of these come from category threads where a handyman subscription was proposed; the most-upvoted replies are against it.</p>
+    
+    <div class="grid g2 obj">
+<div class="card"><div class="top"><span class="rank">1</span><span class="ctitle">“I only need a handyman every few months”</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1kbjec2/comment/mpuv3xs/"><span class="qt">makes no sense, why would anyone pay a monthly service when most people need a handyman every few months/years?</span><span class="ext">view on Reddit · r/homeowners · 27▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/Home/comments/1x6gfry/comment/pgv1qwq/"><span class="qt">I used them for about 8 months before I let my membership lapse, not because it was bad but my to-do list just dried up.</span><span class="ext">view on Reddit · r/Home</span></a><div class="meta"><span class="tag sub">r/homeowners · 27▲</span><span class="tag">Category · 14 units</span><span class="tag">Membership members too</span></div>
+        <div class="meter"><i style="--v:70"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">2</span><span class="ctitle">“I want to pick my own pro, job by job”</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1j2fq2w/comment/mfrf6jc/"><span class="qt">I wouldn&#x27;t, because I like to be able to switch up who does maintenance work for me if I&#x27;m unhappy.</span><span class="ext">view on Reddit · r/homeowners · 78▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/Dallas/comments/1wiasjp/comment/pa9146z/"><span class="qt">I like Taskrabbit. Doesn’t require signing up for a membership.</span><span class="ext">view on Reddit · r/Dallas · 11▲</span></a><div class="meta"><span class="tag sub">r/homeowners · 78▲</span><span class="tag">Category · 17 units / 10 threads</span><span class="tag">Thumbtack 7.1 / 100</span></div>
+        <div class="meter"><i style="--v:62"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">3</span><span class="ctitle">“Sounds like a warranty with extra steps”</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/136rb68/comment/jipq532/"><span class="qt">This sounds like a warranty with extra steps and those are already a scam.</span><span class="ext">view on Reddit · r/homeowners · 13▲</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r02"><span class="qt">I have a hard time believing that any of the five * reviews are anything but paid influencers, but who knows.</span><span class="ext">view on Yelp · Yelp · Oct 2026</span></a><div class="meta"><span class="tag sub">r/homeowners · 13▲</span><span class="tag">Category · 24 units</span><span class="tag">Membership 5.7 / 100</span></div>
+        <div class="meter"><i style="--v:55"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">4</span><span class="ctitle">“Not paying up front before I&#x27;ve seen the work”</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r37"><span class="qt">I&#x27;m most definitely NOT going to pay extra for services on TOP of subscribing to any membership-based service BEFORE I have some actual concrete evidence on work quality.</span><span class="ext">view on Yelp · Membership prospect · Yelp</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1sr9num/comment/ohhvnai/"><span class="qt">I usually start them with something small to test the waters, and then I&#x27;ll hire them for something bigger if I feel right about them.</span><span class="ext">view on Reddit · r/homeowners</span></a><div class="meta"><span class="tag src-yelp">Membership prospect · Yelp</span><span class="tag">Membership 2.5 / 100</span><span class="tag">TaskRabbit 5.5 / 100</span></div>
+        <div class="meter"><i style="--v:45"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">5</span><span class="ctitle">“I can get a guy for half that”</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/ivbt3w/comment/g5qi8s4/"><span class="qt">$100 for a semi-skilled laborer seems at least twice as much as it ought to be. $100 an hour is how much I would expect to pay a skilled tradesman.</span><span class="ext">view on Reddit · r/HomeImprovement</span></a><a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/HandymanBusiness/comments/1np0v7p/comment/nfxoyke/"><span class="qt">most people nowadays just post to nextdoor or FB for quick jobs and you get like 30 replies from people who will do it for cheaper than you.</span><span class="ext">view on Reddit · r/HandymanBusiness</span></a><div class="meta"><span class="tag sub">r/HomeImprovement</span><span class="tag">Category · 17 units</span></div>
+        <div class="meter"><i style="--v:42"></i></div>
+        
+        </div>
+<div class="card"><div class="top"><span class="rank">6</span><span class="ctitle">“Just learn to do it yourself”</span></div>
+        <a class="quote" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1ec49dz/comment/lexbljf/"><span class="qt">Learn to be handy. Start small, with low risk (in both safety and cost if you screw up) and then increase the size and risk as you feel more comfortable.</span><span class="ext">view on Reddit · r/homeowners</span></a><div class="meta"><span class="tag sub">r/homeowners</span><span class="tag">Category · 40 units, mostly 2 DIY-advice threads</span></div>
+        <div class="meter"><i style="--v:35"></i></div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">This is loud on Reddit but mostly from people who would never buy. Don't argue with it in ads.</p>
+        </div>
+    </div>
+  </section>
+
+  <section id="swipe-file">
+    <div class="shead"><span class="idx">04</span><h2>Swipe File</h2>
+      <span class="rule"></span><span class="sub">// exact phrases to lift into copy</span></div>
+    <div class="swipe"><div class="grid">
+      <a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsjuqz4/" title="r/homeowners"><span class="mk">&gt;</span><span>a to-do list the length of my arm and negative time to do it</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsljl6x/" title="r/homeowners"><span class="mk">&gt;</span><span>I do have more money than I have time.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/SFbitcheswithtaste/comments/1su5qn3/noncreepy_home_repair_recommendations/" title="r/SFbitcheswithtaste"><span class="mk">&gt;</span><span>Literally the stuff that if I had a dad he would fix</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/fatFIRE/comments/1hd7j1s/comment/m1xjhcc/" title="r/fatFIRE"><span class="mk">&gt;</span><span>I need someone who will FIND the someone to fix my door!</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/comment/o884jf8/" title="r/HomeImprovement"><span class="mk">&gt;</span><span>No one serious is going to take a small job like that.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/bayarea/comments/1pc160k/comment/nrxhssu/" title="r/bayarea"><span class="mk">&gt;</span><span>the good guys are super-booked</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/how_do_i_find_a_reliable_handyman_without_getting/" title="r/HomeImprovement"><span class="mk">&gt;</span><span>I&#x27;ve been burned twice now and I&#x27;m over it</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/how_do_i_find_a_reliable_handyman_without_getting/" title="r/HomeImprovement"><span class="mk">&gt;</span><span>did maybe 40% of the job</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/how_do_i_find_a_reliable_handyman_without_getting/" title="r/HomeImprovement"><span class="mk">&gt;</span><span>without feeling like I’m being taken advantage of</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/Rich/comments/1r595yx/comment/o5jzwgp/" title="r/Rich"><span class="mk">&gt;</span><span>I don&#x27;t trust randos in my house</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/Rich/comments/1r595yx/anyone_else_spend_their_weekends_managing_their/" title="r/Rich"><span class="mk">&gt;</span><span>maintaining it is sucking up all my free time</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/Rich/comments/1r595yx/comment/o5jfj4d/" title="r/Rich"><span class="mk">&gt;</span><span>A big massive house owns you</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/fatFIRE/comments/1hd7j1s/comment/m1txohq/" title="r/fatFIRE"><span class="mk">&gt;</span><span>We have exceeded our bandwidth.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/fatFIRE/comments/1hd7j1s/comment/m224uh3/" title="r/fatFIRE"><span class="mk">&gt;</span><span>he just tears through my to do list</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/handyman/comments/1m3jq73/finding_a_handyman_who_gets_things_done_with/" title="r/handyman"><span class="mk">&gt;</span><span>someone who just sees something that needs to get done and does it</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1kbjec2/comment/mpv0jsn/" title="r/homeowners"><span class="mk">&gt;</span><span>I just stress out about the little jobs</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1kbjec2/comment/mpv0jsn/" title="r/homeowners"><span class="mk">&gt;</span><span>i could make a list of 20 things immediately</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1rv77lp/comment/oaqhu7y/" title="r/homeowners"><span class="mk">&gt;</span><span>I don&#x27;t have the mental capacity to keep track of these items</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/FirstTimeHomeBuyer/comments/1vq37ld/comment/p48u7gg/" title="r/FirstTimeHomeBuyer"><span class="mk">&gt;</span><span>I was hoping that work would be choosing paint colors</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/sanfrancisco/comments/1i7vp0g/comment/m8twpp2/" title="r/sanfrancisco"><span class="mk">&gt;</span><span>just ends up piling up</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/sweatystartup/comments/1en7vur/comment/lh4bfpt/" title="r/sweatystartup"><span class="mk">&gt;</span><span>a list of these stupid things that my husband and I keep putting off</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/159qmdb/comment/jtkcx8b/" title="r/homeowners"><span class="mk">&gt;</span><span>Find one reliable guy and keep using him</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsjvae2/" title="r/homeowners"><span class="mk">&gt;</span><span>I want it done right the first time</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1uymavt/comment/oy0njc5/" title="r/homeowners"><span class="mk">&gt;</span><span>just give me a fair price for the job</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r16" title="Yelp"><span class="mk">&gt;</span><span>No need to re-explain anything. It&#x27;s someone you trust.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r17" title="Yelp"><span class="mk">&gt;</span><span>Pretty much a genie in a bottle situation</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r41" title="Yelp"><span class="mk">&gt;</span><span>It is very uplifting not to have look at the unfinished tasks anymore.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r26" title="Yelp"><span class="mk">&gt;</span><span>I didn&#x27;t realize how bad that dirty patio made me feel until I saw it clean!</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r11" title="Yelp"><span class="mk">&gt;</span><span>No more endless phone calls or chasing people down for little repairs.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.berkeleyparentsnetwork.org/recommend/org/honey-homes#r3" title="Berkeley Parents Network"><span class="mk">&gt;</span><span>They won&#x27;t ghost you.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.berkeleyparentsnetwork.org/recommend/org/honey-homes#r1" title="Berkeley Parents Network"><span class="mk">&gt;</span><span>They track it all!</span></a><a class="phrase" target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id1579938186?see-all=reviews#review-14194709928" title="App Store"><span class="mk">&gt;</span><span>I love that I don’t have to haggle about the price of individual projects.</span></a><a class="phrase" target="_blank" rel="noopener" href="https://www.reddit.com/r/Fremont/comments/1o1xddo/recommending_my_handyman/" title="r/Fremont"><span class="mk">&gt;</span><span>It feels like having a personal “home manager” who actually shows up</span></a>
+    </div></div>
+  </section>
+
+  <section class="hero" id="angles">
+    <span class="badge">◆ 05 · The Payoff</span>
+    <h2>10 Ad Angles, Ready to Test</h2>
+    <p class="lead">Each hook comes from the pains, desires and objections above, in the customer's own words. They are written for a membership-style handyman service; adapt the specifics before testing.</p>
+    <div class="angles"><div class="angle"><span class="n">01</span>
+            <div class="name">The small-job handyman</div><div class="hook">No one serious takes a $150 job. That&#x27;s the only kind we do.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Tradespeople say it themselves. A membership built for small jobs is the gap the marketplaces leave.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/HomeImprovement/comments/1ris8tl/comment/o884jf8/">P7 · “No one serious is going to take a small job like that” · r/HomeImprovement, 94▲ ↗</a></div>
+      </div><div class="angle"><span class="n">02</span>
+            <div class="name">Stop vetting strangers</div><div class="hook">Anybody good is booked. Anybody free is a gamble. Get a handyman who&#x27;s already been vetted, and keep them.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Trust is the #1 category pain (56 units, 17 threads). “Vetted” alone is not enough; say why it matters.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/bayarea/comments/1pc160k/comment/nruzjz3/">P5 · “Anybody who is readily available is very possibly not very good” · r/bayarea ↗</a></div>
+      </div><div class="angle"><span class="n">03</span>
+            <div class="name">Someone who finds the someone</div><div class="hook">You don&#x27;t need someone to fix the door. You need someone who finds the someone.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Members single out the specialist referrals (Membership 10.7 / 100 vs ≤4.1 for the marketplaces).</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/fatFIRE/comments/1hd7j1s/comment/m1xjhcc/">D7 · “I need someone who will FIND the someone to fix my door!” · r/fatFIRE ↗</a></div>
+      </div><div class="angle"><span class="n">04</span>
+            <div class="name">The stuff a dad would fix</div><div class="hook">Literally the stuff your dad would fix, done by someone you&#x27;d actually let in the house.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Pairs the backlog with safety for buyers who don't want a stranger from an app. W-2, background-checked staff is the proof point.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/SFbitcheswithtaste/comments/1su5qn3/noncreepy_home_repair_recommendations/">D3 + D6 · “Literally the stuff that if I had a dad he would fix” · r/SFbitcheswithtaste, 49▲ ↗</a></div>
+      </div><div class="angle"><span class="n">05</span>
+            <div class="name">For your parents&#x27; house</div><div class="hook">Your dad shouldn&#x27;t be on a ladder cleaning gutters. Your handyman should.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Adult children of aging parents are one of the few segments openly asking for this service. It's an untargeted audience and an untested message.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/136rb68/comment/khttqr6/">Subscription “for” · “to help elderly family members who aren&#x27;t as able to take care of the house” · r/homeowners ↗</a></div>
+      </div><div class="angle"><span class="n">06</span>
+            <div class="name">Test the waters first</div><div class="hook">Try three visits. If your handyman isn&#x27;t the one, you don&#x27;t keep paying.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">“Prepay before proof” is a top objection. A short paid trial or a guarantee answers it directly.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1sr9num/comment/ohhvnai/">O1 · “I usually start them with something small to test the waters” · r/homeowners ↗</a></div>
+      </div><div class="angle"><span class="n">07</span>
+            <div class="name">No-show proof</div><div class="hook">Booked for Tuesday. Here on Tuesday. Same handyman as last time.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">No-shows are the biggest marketplace complaint (Angi 23.1, TaskRabbit 20.7 per 100). Only run this where scheduling capacity backs it up: recent members report waits of weeks.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6a96fe399f094b258565c138">P1 · “It is a speculative job posting disguised as a confirmed appointment” · Angi on Trustpilot ↗</a></div>
+      </div><div class="angle"><span class="n">08</span>
+            <div class="name">Never re-explain your house</div><div class="hook">Same handyman every visit. They already know which door sticks.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Customers describe the benefit as not having to re-explain.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r12">D1 · member review on Yelp ↗</a></div>
+      </div><div class="angle"><span class="n">09</span>
+            <div class="name">Hand over the list</div><div class="hook">That to-do list the length of your arm? Hand it over.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">“Never think about repairs” is an abstract promise. Buyers talk about a concrete list they can't get through.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.reddit.com/r/homeowners/comments/1g6m46s/comment/lsjuqz4/">P10 / D3 · r/homeowners ↗</a></div>
+      </div><div class="angle"><span class="n">10</span>
+            <div class="name">Maintenance you never have to remember</div><div class="hook">Filters, dryer vents, gutters: done and tracked before you remember them.</div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Members value the specific, tracked tasks, and proactive work is what keeps the membership useful after the backlog is cleared.</p>
+      <div class="from"><b>Built from</b> &nbsp;<a target="_blank" rel="noopener" href="https://www.berkeleyparentsnetwork.org/recommend/org/honey-homes#r1">D4 · Berkeley Parents Network member review ↗</a></div>
+      </div></div>
+  </section>
+
+  <section id="live-ads">
+<div class="shead"><span class="idx">06</span><h2>What the Category Advertises</h2>
+<span class="rule"></span><span class="sub">// Meta Ad Library · US · Oct 23, 2026</span></div>
+    <div class="rivals"><div class="rival"><h4>Honey Homes · 73 ads scanned</h4>One primary text on every ad: “Imagine never thinking about repairs or maintenance again.” The link description is “One trusted, vetted handyman”. It sells a feeling rather than a specific problem.</div><div class="rival"><h4>Thumbtack · 100 ads scanned (capped)</h4>Project-by-project quote comparison: “Compare quotes from top-rated HVAC pros”, roofing, ADU, epoxy. The scaled line is “<a href="https://www.facebook.com/ads/library/?id=772391179229119" target="_blank" rel="noopener">Bathroom remodel quotes can vary by thousands</a>” (130 days). 29 of 100 scaled, 83 video. Big projects, not small jobs.</div><div class="rival"><h4>Angi · 100 ads scanned (capped)</h4>“<a href="https://www.facebook.com/ads/library/?id=904733192378210" target="_blank" rel="noopener">On Angi, find pros near you ✅ Connect with skilled pros ✅ Read reviews ✅ Compare quotes</a>” has run 205 days across 50 variations. Also cost guides and pro-recruitment ads. The promise is choice, which is the opposite of one dedicated person.</div><div class="rival"><h4>TaskRabbit · 0 live US ads</h4>All 57 ads on its page are paused. The main one (47 ads, ≤29 days) was “<a href="https://www.facebook.com/ads/library/?id=1069563105424778" target="_blank" rel="noopener">Why DIY when you can hire a Tasker? … everything on your to-do list</a>”. TaskRabbit tried to-do-list language and stopped.</div><div class="rival"><h4>Casa · no ads found</h4>Casa's Meta page shows no US ads. Other membership advertisers in a keyword sweep: Runix Home Services (“Home Maintenance Membership … starting at $50/month”) and Home Concierge (“4-Hour Luxury Punch List”).</div><div class="rival"><h4>What nobody is saying</h4>No ad copy we found promises small jobs welcome or no-shows solved. Both are among the things buyers talk about most.</div></div>
+    <div class="hint" style="margin-top:14px">Duration is not performance: the Ad Library shows what ran and for how long, never spend or results. US only. Copy-level analysis only; the videos weren't transcribed, so other themes may still appear in a video's voiceover or captions. Thumbtack and Angi were capped at 100 ads each, so their counts are floors.</div>
+  </section>
+
+  <section id="competitors">
+    <div class="shead"><span class="idx">07</span><h2>Membership vs. Marketplace</h2>
+      <span class="rule"></span><span class="sub">// one taxonomy · 4 brands · 1,243 coded customer units</span></div>
+    <p class="lede2">Each brand's reviews and Reddit discussion were coded unit by unit against the same 29 pain, desire and objection codes. Cells show how often a code is aimed at that brand, per 100 coded units. Membership is represented by Honey Homes, the one provider with enough public reviews to code: 122 coded units from Yelp, App Store, Google Play, Berkeley Parents Network, Checkbook and Reddit. Marketplaces: their 150 most recent written App Store and Google Play reviews each, a Trustpilot sample and 10 Reddit threads, with pro/tasker-side reviews excluded.</p>
+    <div class="verdict3"><div class="finding"><h3>The marketplaces are interchangeable, and they fail the same way</h3><p>TaskRabbit, Thumbtack and Angi share a pain profile (pairwise similarity 0.74–0.84). No-shows (Angi 23.1, TaskRabbit 20.7 per 100), support that won't make it right (18.6, 17.6) and fees (TaskRabbit 21.3) dominate. Customers praise the individual pro and blame the platform, and when they leave they move sideways to another marketplace or back to word of mouth.</p></div><div class="finding"><h3>Membership is genuinely different, on the relationship</h3><p>Its pain profile barely overlaps with any marketplace (0.45–0.53). What members praise doesn't appear for the others: one person who knows the house (17.2 vs ≤1.8), clearing the backlog (21.3 vs ≤0.3), and one point of contact for specialists (10.7 vs ≤4.1). Coded sentiment is 87 against 75, 31 and 21.</p></div><div class="finding"><h3>Its pains are the cost of the model</h3><p>Membership leads every marketplace on handyman churn (5.7 vs ≤0.7), time-box friction (4.9) and “not enough to do” (2.5 vs ≤0.6). Those hit the exact promise it sells. The 87 is an all-time figure that includes referral-linked reviews, and recent reviews are more negative.</p></div></div>
+    <div class="bstats"><div class="bstat"><div class="bn">Membership</div><div class="bv">87<span>/100</span></div><div class="bl">VOC sentiment</div>
+  <div class="bm"><span>16</span> core-performance pains /100</div><div class="bm"><span>15</span> price &amp; billing /100</div>
+  <div class="bs">122 coded units · all-time; 7 incentivized</div></div><div class="bstat"><div class="bn">TaskRabbit</div><div class="bv">21<span>/100</span></div><div class="bl">VOC sentiment</div>
+  <div class="bm"><span>33</span> core-performance pains /100</div><div class="bm"><span>32</span> price &amp; billing /100</div>
+  <div class="bs">493 coded units</div></div><div class="bstat"><div class="bn">Thumbtack</div><div class="bv">75<span>/100</span></div><div class="bl">VOC sentiment</div>
+  <div class="bm"><span>15</span> core-performance pains /100</div><div class="bm"><span>5</span> price &amp; billing /100</div>
+  <div class="bs">295 coded units</div></div><div class="bstat"><div class="bn">Angi</div><div class="bv">31<span>/100</span></div><div class="bl">VOC sentiment</div>
+  <div class="bm"><span>39</span> core-performance pains /100</div><div class="bm"><span>12</span> price &amp; billing /100</div>
+  <div class="bs">333 coded units</div></div></div>
+    <div class="scroll"><table class="heat"><tr><th>Code</th><th class="n">Membership</th><th class="n">TaskRabbit</th><th class="n">Thumbtack</th><th class="n">Angi</th></tr><tr class="grp"><td colspan="5">Pains</td></tr><tr><td>P1 · No-shows, cancellations</td><td class="n" style="background:rgba(255,111,97,0.13)">1.6</td><td class="n" style="background:rgba(255,111,97,0.71)">20.7</td><td class="n" style="background:rgba(255,111,97,0.22)">4.7</td><td class="n" style="background:rgba(255,111,97,0.78)">23.1</td></tr><tr><td>P2 · Bad or unfinished work</td><td class="n" style="background:rgba(255,111,97,0.28)">6.6</td><td class="n" style="background:rgba(255,111,97,0.40)">10.5</td><td class="n" style="background:rgba(255,111,97,0.35)">8.8</td><td class="n" style="background:rgba(255,111,97,0.34)">8.7</td></tr><tr><td>P3 · Different person every time</td><td class="n" style="background:rgba(255,111,97,0.25)">5.7</td><td class="n" style="background:rgba(255,111,97,0.10)">0.6</td><td class="n" style="background:rgba(255,111,97,0.10)">0.7</td><td class="n" style="background:rgba(255,111,97,0.10)">0.6</td></tr><tr><td>P4 · Can&#x27;t get on the calendar</td><td class="n" style="background:rgba(255,111,97,0.16)">2.5</td><td class="n" style="background:rgba(255,111,97,0.12)">1.2</td><td class="n" style="background:rgba(255,111,97,0.11)">1</td><td class="n" style="background:rgba(255,111,97,0.29)">6.9</td></tr><tr><td>P5 · Hard to find/trust anyone</td><td class="n" style="background:rgba(255,111,97,0.18)">3.3</td><td class="n" style="background:rgba(255,111,97,0.26)">5.9</td><td class="n" style="background:rgba(255,111,97,0.36)">9.2</td><td class="n" style="background:rgba(255,111,97,0.36)">9.3</td></tr><tr><td>P6 · Price shock, surprise fees</td><td class="n" style="background:rgba(255,111,97,0.20)">4.1</td><td class="n" style="background:rgba(255,111,97,0.73)">21.3</td><td class="n" style="background:rgba(255,111,97,0.18)">3.4</td><td class="n" style="background:rgba(255,111,97,0.33)">8.1</td></tr><tr><td>P7 · Job too small</td><td class="n" style="background:rgba(255,111,97,0.16)">2.5</td><td class="n" style="background:rgba(255,111,97,0.13)">1.8</td><td class="n" style="background:rgba(255,111,97,0.12)">1.4</td><td class="n" style="background:rgba(255,111,97,0.11)">0.9</td></tr><tr><td>P8 · Support and refunds fail</td><td class="n" style="background:rgba(255,111,97,0.10)">0.8</td><td class="n" style="background:rgba(255,111,97,0.61)">17.6</td><td class="n" style="background:rgba(255,111,97,0.35)">8.8</td><td class="n" style="background:rgba(255,111,97,0.64)">18.6</td></tr><tr><td>P9 · Spam and lead-selling</td><td class="n" style="background:rgba(255,111,97,0.13)">1.6</td><td class="n zero">·</td><td class="n" style="background:rgba(255,111,97,0.22)">4.7</td><td class="n" style="background:rgba(255,111,97,0.47)">12.9</td></tr><tr><td>P10 · Home upkeep mental load</td><td class="n" style="background:rgba(255,111,97,0.35)">9</td><td class="n" style="background:rgba(255,111,97,0.09)">0.2</td><td class="n" style="background:rgba(255,111,97,0.09)">0.3</td><td class="n" style="background:rgba(255,111,97,0.19)">3.6</td></tr><tr><td>P11 · Time-box / billing-unit friction</td><td class="n" style="background:rgba(255,111,97,0.23)">4.9</td><td class="n" style="background:rgba(255,111,97,0.20)">4.1</td><td class="n zero">·</td><td class="n" style="background:rgba(255,111,97,0.10)">0.6</td></tr><tr><td>P12 · Scope limits, bait-and-switch</td><td class="n" style="background:rgba(255,111,97,0.18)">3.3</td><td class="n" style="background:rgba(255,111,97,0.10)">0.6</td><td class="n" style="background:rgba(255,111,97,0.13)">1.7</td><td class="n" style="background:rgba(255,111,97,0.17)">3</td></tr><tr class="grp"><td colspan="5">Desires</td></tr><tr><td>D1 · One person who knows my house</td><td class="n" style="background:rgba(70,224,160,0.44)">17.2</td><td class="n" style="background:rgba(70,224,160,0.09)">0.6</td><td class="n" style="background:rgba(70,224,160,0.11)">1.4</td><td class="n" style="background:rgba(70,224,160,0.12)">1.8</td></tr><tr><td>D2 · Shows up as promised</td><td class="n" style="background:rgba(70,224,160,0.30)">10.7</td><td class="n" style="background:rgba(70,224,160,0.20)">5.7</td><td class="n" style="background:rgba(70,224,160,0.31)">11.2</td><td class="n" style="background:rgba(70,224,160,0.27)">9.3</td></tr><tr><td>D3 · Finally clear the backlog</td><td class="n" style="background:rgba(70,224,160,0.53)">21.3</td><td class="n zero">·</td><td class="n" style="background:rgba(70,224,160,0.09)">0.3</td><td class="n" style="background:rgba(70,224,160,0.09)">0.3</td></tr><tr><td>D4 · Maintenance done for me</td><td class="n" style="background:rgba(70,224,160,0.27)">9</td><td class="n zero">·</td><td class="n" style="background:rgba(70,224,160,0.09)">0.7</td><td class="n" style="background:rgba(70,224,160,0.11)">1.5</td></tr><tr><td>D5 · Predictable, transparent price</td><td class="n" style="background:rgba(70,224,160,0.18)">4.9</td><td class="n" style="background:rgba(70,224,160,0.11)">1.4</td><td class="n" style="background:rgba(70,224,160,0.33)">11.9</td><td class="n" style="background:rgba(70,224,160,0.12)">2.1</td></tr><tr><td>D6 · Vetted, insured, safe</td><td class="n" style="background:rgba(70,224,160,0.23)">7.4</td><td class="n" style="background:rgba(70,224,160,0.11)">1.2</td><td class="n" style="background:rgba(70,224,160,0.16)">3.7</td><td class="n" style="background:rgba(70,224,160,0.12)">1.8</td></tr><tr><td>D7 · One point of contact</td><td class="n" style="background:rgba(70,224,160,0.30)">10.7</td><td class="n zero">·</td><td class="n" style="background:rgba(70,224,160,0.17)">4.1</td><td class="n" style="background:rgba(70,224,160,0.10)">0.9</td></tr><tr><td>D8 · Easy booking / app †</td><td class="n" style="background:rgba(70,224,160,0.53)">21.3</td><td class="n" style="background:rgba(70,224,160,0.78)">33.5</td><td class="n" style="background:rgba(70,224,160,0.30)">10.5</td><td class="n" style="background:rgba(70,224,160,0.42)">16.2</td></tr><tr><td>D9 · Fast help when it breaks</td><td class="n" style="background:rgba(70,224,160,0.11)">1.6</td><td class="n" style="background:rgba(70,224,160,0.09)">0.6</td><td class="n" style="background:rgba(70,224,160,0.25)">8.1</td><td class="n" style="background:rgba(70,224,160,0.10)">0.9</td></tr><tr><td>D10 · Skilled, done right</td><td class="n" style="background:rgba(70,224,160,0.64)">27</td><td class="n" style="background:rgba(70,224,160,0.35)">12.8</td><td class="n" style="background:rgba(70,224,160,0.66)">27.8</td><td class="n" style="background:rgba(70,224,160,0.34)">12.3</td></tr><tr class="grp"><td colspan="5">Objections</td></tr><tr><td>O1 · Prepay / lock-in before proof</td><td class="n" style="background:rgba(183,148,246,0.33)">2.5</td><td class="n" style="background:rgba(183,148,246,0.62)">5.5</td><td class="n" style="background:rgba(183,148,246,0.25)">1.7</td><td class="n" style="background:rgba(183,148,246,0.38)">3</td></tr><tr><td>O2 · Not enough to do</td><td class="n" style="background:rgba(183,148,246,0.33)">2.5</td><td class="n zero">·</td><td class="n zero">·</td><td class="n" style="background:rgba(183,148,246,0.14)">0.6</td></tr><tr><td>O3 · Cheaper elsewhere</td><td class="n" style="background:rgba(183,148,246,0.41)">3.3</td><td class="n" style="background:rgba(183,148,246,0.14)">0.6</td><td class="n" style="background:rgba(183,148,246,0.11)">0.3</td><td class="n" style="background:rgba(183,148,246,0.11)">0.3</td></tr><tr><td>O4 · Distrust of model or reviews</td><td class="n" style="background:rgba(183,148,246,0.64)">5.7</td><td class="n" style="background:rgba(183,148,246,0.32)">2.4</td><td class="n" style="background:rgba(183,148,246,0.44)">3.7</td><td class="n" style="background:rgba(183,148,246,0.43)">3.6</td></tr><tr><td>O5 · Not in my area</td><td class="n" style="background:rgba(183,148,246,0.24)">1.6</td><td class="n" style="background:rgba(183,148,246,0.20)">1.2</td><td class="n" style="background:rgba(183,148,246,0.15)">0.7</td><td class="n" style="background:rgba(183,148,246,0.26)">1.8</td></tr><tr><td>O6 · I&#x27;ll DIY it</td><td class="n zero">·</td><td class="n" style="background:rgba(183,148,246,0.16)">0.8</td><td class="n" style="background:rgba(183,148,246,0.11)">0.3</td><td class="n" style="background:rgba(183,148,246,0.14)">0.6</td></tr><tr><td>O7 · Prefer pay-per-job, own pro</td><td class="n" style="background:rgba(183,148,246,0.48)">4.1</td><td class="n" style="background:rgba(183,148,246,0.22)">1.4</td><td class="n" style="background:rgba(183,148,246,0.78)">7.1</td><td class="n" style="background:rgba(183,148,246,0.58)">5.1</td></tr></table></div>
+    <p class="srcnote" style="margin-top:8px">Cells = units coded to that code and aimed at the brand, per 100 coded units. · = none. † For TaskRabbit, Thumbtack and Angi, “easy booking / app” is mostly broken-app complaints, not a desire being met. Core pains = P1–P4; price & billing = P6, P11, O1, O3.</p>
+    <h3 class="h3s">What each option is known for</h3>
+    <div class="bcards"><div class="bcard"><h3>Membership</h3><ul><li><span class="pm p">+</span><div><b>One handyman who learns the house</b><br><a target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r16">“No need to re-explain anything. It&#x27;s someone you trust.”</a></div></li><li><span class="pm p">+</span><div><b>Clears the stalled list</b><br><a target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r46">“After a few visits lots of our to-do items that have sat there for years are now done!”</a></div></li><li><span class="pm m">−</span><div><b>Handyman churn</b><br><a target="_blank" rel="noopener" href="https://www.reddit.com/r/AskSF/comments/1azfauu/comment/ls8ka1x/">“I’ve had more new handymen assigned to me than tasks completed.”</a></div></li><li><span class="pm m">−</span><div><b>Scope changes after signup</b><br><a target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r04">“Too much of a bait and switch going on now.”</a></div></li></ul></div><div class="bcard"><h3>TaskRabbit</h3><ul><li><span class="pm m">−</span><div><b>Taskers cancel, customers pay</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id374165361?see-all=reviews#review-14234496545">“While you get no refund if you cancel within 24h tankers can cancel 5min before and leave you hanging without any downside.”</a></div></li><li><span class="pm m">−</span><div><b>Per-hour fee read as a markup</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id374165361?see-all=reviews#review-14588210967">“Task Rabbit charges over 30% extra in fees called Trust and Support Fee. Crazy markup.”</a></div></li><li><span class="pm m">−</span><div><b>Bot support</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id374165361?see-all=reviews#review-14615253604">“You’ll have endless rounds with an AI bot and no one will ever reply to your emails.”</a></div></li><li><span class="pm p">+</span><div><b>Good individual taskers</b><br><a target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6adba559c99a232e77680dc8">“On time, professional, knowledgeable, had a plan, efficient, quality work!”</a></div></li></ul></div><div class="bcard"><h3>Thumbtack</h3><ul><li><span class="pm p">+</span><div><b>Pros praised one by one</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id852703300?see-all=reviews#review-14667015063">“From the moment he arrived, he was polite, professional, and respectful of my home.”</a></div></li><li><span class="pm p">+</span><div><b>Choose from reviews</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id852703300?see-all=reviews#review-14675012907">“I liked the fact that I could see the professionals’ reviews, because that helped me determine who would work best for me.”</a></div></li><li><span class="pm m">−</span><div><b>Guarantee sides with the pro</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id852703300?see-all=reviews#review-14583653959">“If you end up in mediation through them, they side with the service provider and screw the customer.”</a></div></li><li><span class="pm m">−</span><div><b>Light vetting</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id852703300?see-all=reviews#review-14690265595">“Basically found out that Thumbtack doesn’t do much vetting for contractors allowed to bid on projects.”</a></div></li></ul></div><div class="bcard"><h3>Angi</h3><ul><li><span class="pm m">−</span><div><b>“Booked” jobs with no pro</b><br><a target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6ad63441b37454bf85f42899">“A service provider should schedule the ticket, not an automated system that randomly schedules &quot;hoping&quot; that a service person is available.”</a></div></li><li><span class="pm m">−</span><div><b>Lead-selling spam</b><br><a target="_blank" rel="noopener" href="https://apps.apple.com/us/app/id432633172?see-all=reviews#review-14280260721">“I have received well over 100 ROBOCALLS ever since I used to app just to call up some plumbers”</a></div></li><li><span class="pm m">−</span><div><b>Support runs out the clock</b><br><a target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6aa828170a8f5afd598a7b1c">“Angi keeps running the clock so in 5 months I have gotten no where with them”</a></div></li><li><span class="pm p">+</span><div><b>Skilled individual pros</b><br><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.servicemagic.consumer&amp;reviewId=5aff6eb4-c65b-4908-8e18-e5e35a0e1232">“I am impressed with Luis trouble shooting as he found the problem right away.”</a></div></li></ul></div></div>
+    <h3 class="h3s">Where switchers go, and why</h3>
+    <div class="flows"><div class="flow"><div class="fr">Setter (defunct) → another membership</div><div class="fw">P6 · cheaper, with continuity</div><div class="fq"><a target="_blank" rel="noopener" href="https://www.reddit.com/r/AskSF/comments/1azfauu/comment/lhmktdt/">“We loved Setter! But unfortunately, yes, too expensive and no continuity.”</a></div></div><div class="flow"><div class="fr">Membership → own handyman via referrals</div><div class="fw">P3 · churn and limited scope</div><div class="fq"><a target="_blank" rel="noopener" href="https://www.reddit.com/r/AskSF/comments/1azfauu/comment/ls8ka1x/">“I’m much happier going back to finding my own handyman through referrals who quote a price and get the job done.”</a></div></div><div class="flow"><div class="fr">Membership (after walk-through) → TaskRabbit</div><div class="fw">O1 / P12 · unclear coverage, pay before proof</div><div class="fq"><a target="_blank" rel="noopener" href="https://www.yelp.com/biz/honey-homes-lafayette-4?sort_by=date_desc#r37">“I will stick to Taskrabbit for now!”</a></div></div><div class="flow"><div class="fr">TaskRabbit → Thumbtack</div><div class="fw">P6 · fees</div><div class="fq"><a target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6aced5c0a27116e680aaf8da">“I will try Thumbtack next time because of TaskRabbit and NOT my tasker.”</a></div></div><div class="flow"><div class="fr">Angi → word of mouth</div><div class="fw">P2 · and a buyer memberships could serve</div><div class="fq"><a target="_blank" rel="noopener" href="https://www.trustpilot.com/reviews/6abf78231e8b537622d38b25">“I am 78 and will need more help down the road, but I will stick to word of mouth on hiring anyone else.”</a></div></div></div>
+    <div class="finding wide"><h3>What this means for handyman memberships</h3><p>A membership can own the one position no marketplace can copy: a vetted person who knows your house and works through your list. The order of work for any provider: (1) secure handyman retention and booking capacity before buying reach; (2) write copy in customers' words (“no re-explaining”, “the list”, “small jobs nobody takes”, “they find the specialist”); (3) answer the membership objection head-on with a low-commitment trial, a guarantee and rollover visits, and use proactive maintenance to keep the list from running dry.</p></div>
+    <div class="srcnote">Sources pulled Oct 23, 2026: Reddit via ScrapeCreators; App Store (iTunes RSS) and Google Play; Trustpilot, Yelp, Berkeley Parents Network and Consumers' Checkbook read in a browser. Rival samples are the most recent written reviews, which skew more negative than star averages, and the Trustpilot pulls over-sample 1–2★ pages. The membership sample is small (122 coded units), so treat differences of a point or two as noise.</div>
+  </section>
+
+  <section id="method" class="method"><h3>Method, sources and limits</h3><ul><li><b>Reddit:</b> 72 threads, 22 subreddits, 1,401 posts and comments. 24 membership threads were found by searching Google for Reddit threads naming a provider; the category threads came from searching “handyman subscription” and “home maintenance membership”. Pulled via ScrapeCreators.</li><li><b>App stores:</b> 8,649 written reviews across Honey Homes (both apps), Casa, TaskRabbit, Thumbtack, Angi, Handy and Frontdoor (iTunes RSS and Google Play). Written reviews skew negative compared with star-only ratings: TaskRabbit's 300 most recent written reviews are 92% 1–2★, against a 4.72 lifetime App Store rating.</li><li><b>Review sites:</b> Trustpilot (479 reviews across 5 brands; Thumbtack's and Angi's are dominated by pros, who were excluded), Yelp (all 50 visible Honey Homes reviews), Berkeley Parents Network (4, on a paid community-subscriber listing), Consumers' Checkbook (3 surveyed ratings), and Google's 679-review histogram.</li><li><b>X (Twitter):</b> the X API was out of credits, and the Google-indexed fallback surfaced too few relevant posts to use, so X is not in this report. It can be added once credits are restored.</li><li><b>Meta Ad Library:</b> via ScrapeCreators, US, all statuses: Honey Homes 73 ads, Thumbtack and Angi 100 each (capped), TaskRabbit 57 (all paused), Casa 0, plus keyword sweeps. Copy-level analysis only.</li><li><b>Coding:</b> one shared taxonomy (12 pains, 10 desires, 7 objections), coded unit by unit per brand. All 363 quotes in the coded files, and every quote on this page, were machine-checked as verbatim substrings of the source text, with links copied from the source data. Review-site links open the review page (Yelp, BPN and Checkbook have no per-review links); Reddit links open the exact comment.</li><li><b>Disclosures:</b> 7 membership reviews carry referral or trial links. Two Reddit threads and one Yelp review come from rejected job applicants; they're excluded from customer coding and noted only as a hiring-funnel signal. Pricing was read from each provider's own site on Oct 23, 2026.</li></ul></section>
+  <footer>
+    <span>Prepared by <a class="brandlink" href="https://foundrysolutions.ai/" target="_blank" rel="noopener noreferrer"><b>Foundry Solutions</b></a> · Reddit, app stores, review sites and Meta Ad Library via ScrapeCreators and public pages</span>
+    <span>Handyman Membership VOC · generated Oct 23, 2026</span>
+  </footer>
+</div>
+</body>
+</html>
